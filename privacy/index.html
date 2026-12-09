@@ -7,7 +7,82 @@
 <meta name="description" content="How davebaylis.com handles your information and cookies.">
 <meta name="robots" content="noindex">
 
-<!-- PASTE THE COOKIE CONSENT SNIPPET HERE -->
+<!-- Cookie consent + Google Analytics -->
+<style>
+#cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#2a1f1a;color:#f4e8d6;padding:18px 20px;border-radius:6px;font:15px/1.5 'Source Serif 4',Georgia,serif;z-index:1000;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none}
+#cookie-banner p{margin:0 0 12px}
+#cookie-banner a{color:#f4e8d6;text-decoration:underline}
+#cookie-banner .cb-buttons{display:flex;gap:10px;flex-wrap:wrap}
+#cookie-banner button{font:700 .75rem 'Archivo',Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;padding:10px 16px;border:2px solid #f4e8d6;border-radius:4px;cursor:pointer}
+#cb-accept{background:#b5522b;border-color:#b5522b;color:#fff}
+#cb-decline{background:transparent;color:#f4e8d6}
+</style>
+<script>
+(function(){
+  var GA_ID = 'G-P9EH47TH9Q';
+  var KEY = 'cookie-consent';
+
+  function getChoice(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function setChoice(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+
+  function loadGA(){
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  }
+
+  function clearGACookies(){
+    var host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function(c){
+      var name = c.split('=')[0].trim();
+      if (name.indexOf('_ga') === 0) {
+        ['', '; domain=' + host, '; domain=.' + host].forEach(function(d){
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      }
+    });
+  }
+
+  function buildBanner(){
+    if (document.getElementById('cookie-banner')) return;
+    var b = document.createElement('div');
+    b.id = 'cookie-banner';
+    b.setAttribute('role', 'dialog');
+    b.setAttribute('aria-label', 'Cookie choice');
+    b.innerHTML =
+      '<p>I use Google Analytics to see how many people visit and which pages they read. It only runs if you say yes. <a href="/privacy/">Privacy &amp; cookies</a></p>' +
+      '<div class="cb-buttons"><button id="cb-accept" type="button">Accept</button><button id="cb-decline" type="button">Decline</button></div>';
+    document.body.appendChild(b);
+    document.getElementById('cb-accept').onclick = function(){
+      setChoice('accepted'); b.style.display = 'none'; loadGA();
+    };
+    document.getElementById('cb-decline').onclick = function(){
+      var wasAccepted = getChoice() === 'accepted';
+      setChoice('declined'); b.style.display = 'none'; clearGACookies();
+      if (wasAccepted) location.reload();
+    };
+  }
+
+  window.openCookieSettings = function(){
+    buildBanner();
+    document.getElementById('cookie-banner').style.display = 'block';
+  };
+
+  if (getChoice() === 'accepted') loadGA();
+
+  document.addEventListener('DOMContentLoaded', function(){
+    buildBanner();
+    if (!getChoice()) document.getElementById('cookie-banner').style.display = 'block';
+  });
+})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +133,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <article>
       <div class="post-header">
-        <span class="meta-date">Last updated 29 October 2026</span>
+        <span class="meta-date">Last updated 9 December 2026</span>
         <h1>Privacy &amp; cookies</h1>
       </div>
 
@@ -67,7 +142,8 @@ footer a{color:var(--muted)}
 
         <h2>What I collect and why</h2>
         <ul>
-          <li><strong>Newsletter.</strong> If you sign up to Off the Record, I collect your email address (and your name, if the form asks for it) so I can send you the free chapters and occasional news about new books. I rely on your consent for this. Every email has an unsubscribe link. The list is run by MailerLite, which stores the list and sends the emails on my behalf.</li>
+          <li><strong>Newsletter.</strong> If you sign up to Off the Record, I collect your email address (and your name, if the form asks for it) so I can send you a free story and occasional news about new books. I rely on your consent for this. Every email has an unsubscribe link. The list is run by MailerLite, which stores the list and sends the emails on my behalf.</li>
+          <li><strong>Free books through BookFunnel.</strong> My free ebooks are delivered by BookFunnel. If you sign up through a BookFunnel page, for example as part of a group promotion, BookFunnel collects your email address on my behalf, gives you the book and passes your address to my MailerLite list. If you download through a link in one of my emails, BookFunnel only handles the download and may log technical details, such as your device and IP address, to get the book to you.</li>
           <li><strong>Analytics.</strong> Only if you click “Accept” on the cookie banner, Google Analytics records things like how many people visit, which pages they read, roughly where they are (country or city), what device and browser they use, and which site sent them here. It uses cookies to do this. If you decline, it doesn’t run.</li>
           <li><strong>Clap button.</strong> The clap button on blog posts is provided by Lyket. It keeps a small record in your browser so the count stays honest. You don’t need an account, and it doesn’t know who you are.</li>
           <li><strong>Emails to me.</strong> If you email me at author@davebaylis.com, I keep your message so I can reply.</li>
@@ -85,18 +161,4 @@ footer a{color:var(--muted)}
 
         <h2>Your rights</h2>
         <p>You can ask to see the information I hold about you, have it corrected or deleted, or object to how it’s used. Email <a href="mailto:author@davebaylis.com">author@davebaylis.com</a> and I’ll sort it out.</p>
-        <p>If you’re unhappy with how I’ve handled your information, you can complain to the Information Commissioner’s Office at <a href="https://ico.org.uk">ico.org.uk</a>. I’d appreciate the chance to put it right first.</p>
-      </div>
-    </article>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 David M. Baylis</span>
-    <span><a href="/privacy/">Privacy</a> · <a href="#" onclick="openCookieSettings();return false;">Cookie settings</a></span>
-  </div>
-</footer>
-
-</body>
-</html>
+        <p>If you’re unhappy with how I’ve handled your information, you can complain to the Information Commissioner’s Office at <a href="https://ico.org.uk">ico.org.uk
