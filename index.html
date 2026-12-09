@@ -20,9 +20,10 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+  "@graph": [
     {
       "@type": "Person",
-      "@id": "https://davebaylis.com",
+      "@id": "https://davebaylis.com/#author",
       "name": "David M. Baylis",
       "url": "https://davebaylis.com/",
       "jobTitle": "Author",
@@ -38,38 +39,49 @@
     },
     {
       "@type": "BookSeries",
-      "@id": "https://davebaylis.com",
+      "@id": "https://davebaylis.com/#series",
       "name": "The Kings of Clark County",
-      "author": { "@id": "https://davebaylis.com" },
+      "author": { "@id": "https://davebaylis.com/#author" },
       "description": "Private-eye mystery fiction series following Cal Chance along the off-Strip roads of Las Vegas."
     },
     {
       "@type": "Book",
       "name": "The Man with the Blue Suede Shoes",
-      "author": { "@id": "https://davebaylis.com" },
-      "isPartOf": { "@id": "https://davebaylis.com" },
-      "bookFormat": "https://schema.org",
+      "author": { "@id": "https://davebaylis.com/#author" },
+      "isPartOf": { "@id": "https://davebaylis.com/#series" },
+      "bookFormat": "https://schema.org/EBook",
       "genre": "Mystery / Private Investigator Fiction",
       "description": "Book 1. Elvis Presley has left the building. Now Cal Chance has sixteen days to find him."
     },
     {
       "@type": "Book",
       "name": "Face Value",
-      "author": { "@id": "https://davebaylis.com" },
-      "isPartOf": { "@id": "https://davebaylis.com" },
-      "bookFormat": "https://schema.org",
+      "author": { "@id": "https://davebaylis.com/#author" },
+      "isPartOf": { "@id": "https://davebaylis.com/#series" },
+      "bookFormat": "https://schema.org/EBook",
       "genre": "Mystery / Private Investigator Fiction",
       "description": "A casino says Todd owes them $100,000. Cal Chance is the only person who can help. That's what worries him."
     },
     {
       "@type": "Book",
+      "name": "The Man with the Golden Dog",
+      "author": { "@id": "https://davebaylis.com/#author" },
+      "isPartOf": { "@id": "https://davebaylis.com/#series" },
+      "bookFormat": "https://schema.org/EBook",
+      "genre": "Comedic Crime / Private Investigator Fiction",
+      "isAccessibleForFree": true,
+      "description": "A free Kings of Clark County quick read. Two detectives. One wedding chapel. Only one of them gets paid."
+    },
+    {
+      "@type": "Book",
       "name": "The Ghost of Elvis Presley",
-      "author": { "@id": "https://davebaylis.com" },
-      "isPartOf": { "@id": "https://davebaylis.com" },
-      "bookFormat": "https://schema.org",
+      "author": { "@id": "https://davebaylis.com/#author" },
+      "isPartOf": { "@id": "https://davebaylis.com/#series" },
+      "bookFormat": "https://schema.org/EBook",
       "genre": "Mystery / Private Investigator Fiction",
       "description": "Book 2. Cal Chance has thirteen days to find an Elvis. In the desert he finds a ghost from the past instead."
     }
+  ]
   ]
 }
 </script>
@@ -292,7 +304,7 @@ footer .mail{color:var(--muted)}
     <nav>
       <a href="#books">Books</a>
       <a href="#about">About</a>
-      <a href="#newsletter">Win an Audiobook</a>
+      <a href="#newsletter">Free Story</a>
       <a href="/blog">Blog</a>
     </nav>
   </div>
@@ -311,7 +323,7 @@ footer .mail{color:var(--muted)}
       <p class="pull">“Hooked before the end of the first page.” — Amazon review</p>
       <div class="cta">
         <a class="btn" href="#books">The Books</a>
-        <a class="btn ghost" href="#newsletter">Preview Book 2</a>
+        <a class="btn ghost" href="#newsletter">Free Story</a>
       </div>
     </div>
     <div class="feature">
@@ -367,13 +379,24 @@ footer .mail{color:var(--muted)}
       </article>
 
       <article class="book">
+        <img src="Golden Dog Cover.png" alt="The Man with the Golden Dog — cover">
+        <div>
+          <p class="status">Free for newsletter readers</p>
+          <h3>The Man with the Golden Dog</h3>
+          <span class="meta-label">A Kings of Clark County Quick Read</span>
+          <p>Someone is leaving one-star reviews for the worst wedding chapel in Vegas. The owners each hire a detective to make it stop. Neither tells the other. Cal Chance meets Chester Herding, the Digital Detective. Only one of them gets paid.</p>
+          <a class="btn" href="#newsletter">Get it free</a>
+        </div>
+      </article>
+
+      <article class="book">
         <div class="cover-ph">Cover<br>coming soon</div>
         <div>
           <p class="status">Coming February 2027</p>
           <h3>The Ghost of Elvis Presley</h3>
           <span class="meta-label">Book 2 · Novella</span>
           <p>Cal Chance has thirteen days to find an Elvis. In the desert he finds a ghost from the past instead, a link to the Chinese Mafia, and more questions than answers.</p>
-          <a class="btn ghost" href="#newsletter">Read the first two chapters</a>
+          <a class="btn ghost" href="#newsletter">Get release news</a>
         </div>
       </article>
 
@@ -411,8 +434,8 @@ footer .mail{color:var(--muted)}
 <section id="newsletter" class="signup">
   <div class="wrap">
     <p class="eyebrow">Off the record</p>
-    <h2>Read Book 2 before anyone else</h2>
-    <p>Sign up and the first two chapters of <em>The Ghost of Elvis Presley</em> land in your inbox, months before release. After that: new Cal Chance releases, extras, and the occasional bad decision.</p>
+        <h2>A free case. No retainer.</h2>
+    <p>Sign up and get <em>The Man with the Golden Dog</em>, a free Kings of Clark County quick read. Two detectives. One wedding chapel. Only one of them gets paid. After that: new Cal Chance releases, extras, and the occasional bad decision.</p>
 
     <p class="giveaway" id="giveaway">
       <strong>Until 25 December</strong>
@@ -427,10 +450,10 @@ footer .mail{color:var(--muted)}
           </div>
           <input type="hidden" name="ml-submit" value="1">
           <input type="hidden" name="anticsrf" value="true">
-          <button type="submit" class="btn primary">Send me the chapters</button>
+          <button type="submit" class="btn primary">Send me the story</button>
         </form>
       </div>
-      <div class="row-success" id="form-success">Done. The chapters are on their way. Cal Chance will raise a glass.</div>
+      <div class="row-success" id="form-success">Done. The story's on its way. Cal Chance will raise a glass.</div>
     </div>
 
     <p class="small">No spam. Unsubscribe any time. <a href="/privacy/">Privacy notice</a>.</p>
@@ -465,8 +488,9 @@ footer .mail{color:var(--muted)}
 <script>
   // Hide the audiobook giveaway once the draw closes (end of 25 December)
   (function(){
-    var end = new Date('2026-12-11T00:00:00Z');
-    var end = new Date('2026-12-26T00:00:00Z');      var g = document.getElementById('giveaway');
+    var end = new Date('2026-12-26T00:00:00Z');
+    if (new Date() >= end) {
+      var g = document.getElementById('giveaway');
       if (g) g.style.display = 'none';
     }
   })();
